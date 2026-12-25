@@ -1,0 +1,107 @@
+ @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600&display=swap');
+
+:root {
+  --ink: #0d3b40;
+  --teal: #13666b;
+  --mist: #eaf4f3;
+  --sun: #ffd45c;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font: 17px/1.6 Figtree, sans-serif; color: var(--ink); background: var(--white); }
+h1, h2, h3, .logo, .price { font-family: 'Bricolage Grotesque', sans-serif; line-height: 1.15; }
+h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 12px; }
+a { color: inherit; }
+
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 6%; background: var(--white);
+  border-bottom: 1px solid var(--mist);
+}
+.logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+.logo span { display: block; font: 400 0.8rem Figtree, sans-serif; }
+nav { display: flex; gap: 28px; align-items: center; }
+nav a { text-decoration: none; font-weight: 600; }
+.menu-btn { display: none; }
+
+.btn {
+  display: inline-block; border: 2px solid var(--sun); border-radius: 50px;
+  background: var(--sun); color: var(--ink); padding: 12px 26px;
+  font: 600 1rem Figtree, sans-serif; text-decoration: none; cursor: pointer;
+}
+.btn:hover { filter: brightness(0.95); }
+.btn-outline { background: transparent; border-color: var(--white); color: var(--white); }
+
+.hero {
+  min-height: 82vh; display: flex; align-items: flex-end; padding: 80px 6%;
+  color: var(--white);
+  background: linear-gradient(90deg, rgba(13,59,64,.9), rgba(13,59,64,.25)),
+    var(--teal) url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=80') center/cover;
+}
+.hero-text { max-width: 680px; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); }
+.hero p { margin: 20px 0 28px; max-width: 480px; font-size: 1.15rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.promises {
+  display: flex; flex-wrap: wrap; justify-content: space-around; gap: 10px;
+  list-style: none; padding: 22px 6%; background: var(--sun); font-weight: 600;
+}
+
+.section { padding: 90px 6%; scroll-margin-top: 60px; }
+.intro { margin-bottom: 40px; }
+
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.services article {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 28px 24px; background: var(--mist); border-radius: 20px;
+}
+.services .featured { background: var(--ink); color: var(--white); }
+.price { font-size: 2rem; font-weight: 700; margin-top: auto; }
+.services a { font-weight: 600; text-underline-offset: 4px; }
+
+.reviews { background: var(--mist); }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 36px; }
+blockquote { font: 600 1.5rem/1.35 'Bricolage Grotesque', sans-serif; margin-bottom: 16px; }
+
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; background: var(--teal); color: var(--white); }
+.contact p { margin-bottom: 20px; }
+form { display: flex; flex-direction: column; gap: 8px; padding: 30px; border-radius: 20px; background: var(--white); color: var(--ink); }
+label { font-weight: 600; }
+input, select, textarea {
+  width: 100%; padding: 12px; margin-bottom: 8px; font: inherit; color: var(--ink);
+  border: 1px solid #9bbcbc; border-radius: 10px; background: var(--white);
+}
+:focus-visible { outline: 3px solid #e09b00; outline-offset: 2px; }
+
+footer { padding: 30px 6% 100px; background: var(--ink); color: var(--white); }
+
+.whatsapp {
+  position: fixed; right: 18px; bottom: 18px; z-index: 20;
+  display: flex; align-items: center; gap: 8px; padding: 13px 20px;
+  border-radius: 50px; background: #25d366; color: #06301a;
+  font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+@media (max-width: 1100px) {
+  .services { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 750px) {
+  .menu-btn { display: block; padding: 9px 18px; border: 2px solid var(--ink); border-radius: 50px; background: none; color: var(--ink); font: 600 1rem Figtree, sans-serif; }
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 24px; background: var(--white); box-shadow: 0 14px 20px rgba(0,0,0,.1); }
+  nav.open { display: flex; }
+  .services, .quotes, .contact { grid-template-columns: 1fr; }
+  .section { padding: 64px 6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
