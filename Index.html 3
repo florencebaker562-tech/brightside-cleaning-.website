@@ -1,0 +1,44 @@
+// CHANGE THIS: country code + number, digits only (no +, spaces or dashes)
+const WHATSAPP_NUMBER = '15551234567';
+
+const whatsappLink = (text) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+// Floating WhatsApp button
+document.querySelector('.whatsapp').href =
+  whatsappLink('Hello! I would like a cleaning quote.');
+
+// Mobile menu
+const menuButton = document.querySelector('.menu-btn');
+const menu = document.querySelector('#menu');
+
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', open);
+  menuButton.textContent = open ? 'Close' : 'Menu';
+}
+
+menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+// "Book" links choose the matching service in the form
+document.querySelectorAll('[data-service]').forEach((link) => {
+  link.addEventListener('click', () => {
+    document.querySelector('#service').value = link.dataset.service;
+  });
+});
+
+// Quote form opens WhatsApp
+document.querySelector('#quote-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = document.querySelector('#name').value;
+  const service = document.querySelector('#service').value;
+  const message = document.querySelector('#message').value;
+  const url = whatsappLink(`Hi, I'm ${name}. I need: ${service}. ${message}`);
+
+  window.open(url, '_blank');
+  document.querySelector('#status').innerHTML =
+    `WhatsApp didn't open? <a href="${url}" target="_blank" rel="noopener">Open it here</a>.`;
+});
+
+document.querySelector('#year').textContent = new Date().getFullYear();
