@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+<header class="nav">
+  <a href="#home" class="logo">Brightside<span>Cleaning Co.</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu">
+    <a href="#services">Services &amp; prices</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn">Get a free quote</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Come home to a house that feels new again</h1>
+      <p>Careful, reliable cleaners for homes and offices. Book in minutes and get your weekend back.</p>
+      <div class="actions">
+        <a href="#contact" class="btn">Get a free quote</a>
+        <a href="#services" class="btn btn-outline">See prices</a>
+      </div>
+    </div>
+  </section>
+
+  <ul class="promises">
+    <li>Friendly, trained cleaners</li>
+    <li>Supplies included</li>
+    <li>Easy rescheduling</li>
+  </ul>
+
+  <section id="services" class="section">
+    <h2>Services and prices</h2>
+    <p class="intro">Clear starting prices. We confirm your exact quote before any work begins.</p>
+    <div class="services">
+      <article>
+        <h3>Regular home clean</h3>
+        <p>Kitchen, bathrooms, floors and dusting, weekly or every two weeks.</p>
+        <p class="price">From $89</p>
+        <a href="#contact" data-service="Regular home clean">Book a regular clean</a>
+      </article>
+      <article class="featured">
+        <h3>Deep clean</h3>
+        <p>Inside the oven, baseboards, tile grout and all the spots that get missed.</p>
+        <p class="price">From $189</p>
+        <a href="#contact" data-service="Deep clean">Book a deep clean</a>
+      </article>
+      <article>
+        <h3>Move in or move out</h3>
+        <p>Empty-home cleaning, including inside cupboards and appliances.</p>
+        <p class="price">From $229</p>
+        <a href="#contact" data-service="Move in or move out">Book a moving clean</a>
+      </article>
+      <article>
+        <h3>Office cleaning</h3>
+        <p>Desks, shared kitchens and restrooms, scheduled around your hours.</p>
+        <p class="price">From $129</p>
+        <a href="#contact" data-service="Office cleaning">Book an office clean</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="reviews" class="section reviews">
+    <h2>What our customers say</h2>
+    <div class="quotes">
+      <figure>
+        <blockquote>“The kitchen has not looked this good since we moved in.”</blockquote>
+        <figcaption>Sample customer, homeowner</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“On time, polite and very thorough. Booking was simple.”</blockquote>
+        <figcaption>Sample customer, apartment renter</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Our team walks into a fresh office every Monday.”</blockquote>
+        <figcaption>Sample customer, office manager</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div>
+      <h2>Get your free quote</h2>
+      <p>Tell us what you need. The form opens WhatsApp with your message ready to send.</p>
+      <p>Phone: (555) 123-4567<br>Email: hello@example.com<br>Hours: Monday to Saturday, 8am to 6pm</p>
+    </div>
+    <form id="quote-form">
+      <label for="name">Your name</label>
+      <input id="name" required>
+      <label for="service">Service</label>
+      <select id="service">
+        <option>Regular home clean</option>
+        <option>Deep clean</option>
+        <option>Move in or move out</option>
+        <option>Office cleaning</option>
+      </select>
+      <label for="message">About your space</label>
+      <textarea id="message" rows="4" placeholder="Rooms, preferred day, anything special" required></textarea>
+      <button class="btn" type="submit">Send on WhatsApp</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Brightside Cleaning Co.</footer>
+
+<a class="whatsapp" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.500l1.600-5.200A8.500 8.500 0 1 1 21 11.500z"/></svg>
+  WhatsApp us
+</a>
+    <script src="./script.js"></script>
+  </body>
+</html>
